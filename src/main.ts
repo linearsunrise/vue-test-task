@@ -1,4 +1,8 @@
 import { createApp } from 'vue'
 import App from './App.vue'
+import { AntdPlugin } from './shared/plugins/antd'
 
-createApp(App).mount('#app')
+const app = createApp(App);
+
+app.use(AntdPlugin);
+app.mount('#app');
