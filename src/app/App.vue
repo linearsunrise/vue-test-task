@@ -1,6 +1,8 @@
 <template>
   <div class="app">
-    <PasswordsForm />
+    <div class="app__wrapper">
+      <PasswordsForm />
+    </div>
   </div>
 </template>
 
@@ -12,10 +14,16 @@ import "./styles/reset.scss";
 <style scoped lang="scss">
 .app {
   display: flex;
+  justify-content: center;
 
   height: 100vh;
   height: 100dvh;
 
-  background-color: #2d2d2d;
+  &__wrapper {
+    display: flex;
+    flex-direction: column;
+
+    max-height: 100%;
+  }
 }
 </style>

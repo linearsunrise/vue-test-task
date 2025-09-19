@@ -1,9 +1,11 @@
 <template>
-  <div class="ldap-field">
+  <a-form-item class="form-item" name="tags">
     <a-input
       :value="value.tags.join('; ')"
       @update:value="value.tags = $event.split(/;\s?/gi)"
     />
+  </a-form-item>
+  <a-form-item class="form-item" name="type">
     <a-select v-model:value="value.type" @change="$emit('update', value)">
       <a-select-option
         v-for="(value, key) in options"
@@ -13,16 +15,15 @@
         {{ value.label }}
       </a-select-option>
     </a-select>
-    <a-input
-      :value="value.login"
-      @update:value="
-        (event: string) => {
-          value.login = event;
-        }
-      "
-    />
-    <DeleteOutlined @click="$emit('delete')" />
-  </div>
+  </a-form-item>
+  <a-form-item
+    class="form-item ldap-field__record-value"
+    name="login"
+    :rules="[{ required: true, message: '' }]"
+  >
+    <a-input v-model:value="value.login" required name="login" />
+  </a-form-item>
+  <DeleteOutlined @click="$emit('delete')" />
 </template>
 
 <script lang="ts" setup>
@@ -53,7 +54,12 @@ watch(
 
 <style scoped lang="scss">
 .ldap-field {
-  display: grid;
-  grid-template-columns: 1fr 1fr 2fr 16px;
+  &__record-value {
+    grid-column: 3 / 5;
+  }
+}
+
+.form-item {
+  margin-bottom: 0;
 }
 </style>
