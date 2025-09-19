@@ -1,16 +1,18 @@
-<script setup lang="ts">
-import "./styles/reset.scss";
-</script>
-
 <template>
   <div class="app">
-
+    <PasswordsForm />
   </div>
 </template>
+
+<script setup lang="ts">
+import PasswordsForm from "@/widgets/PasswordsForm.vue";
+import "./styles/reset.scss";
+</script>
 
 <style scoped lang="scss">
 .app {
   display: flex;
+
   height: 100vh;
   height: 100dvh;
 

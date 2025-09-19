@@ -1,8 +1,3 @@
-import { createApp } from 'vue'
-import App from './App.vue'
-import { AntdPlugin } from './shared/plugins/antd'
+import { app } from "@/app";
 
-const app = createApp(App);
-
-app.use(AntdPlugin);
 app.mount('#app');
