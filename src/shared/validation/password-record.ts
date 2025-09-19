@@ -1,11 +1,15 @@
 import { object, string, array } from "yup";
 
-import { LocalStorageKeys, type PasswordRecord, RecordType } from "../../entities/password/model/types";
+import { LocalStorageKeys, type PasswordRecord, type PasswordRecordTag, RecordType } from "../../entities/password/model/types";
+
+export const recordTagSchema = object<PasswordRecordTag>({
+  text: string(),
+})
 
 export const passwordRecordSchema = object<PasswordRecord>({
   id: string().required(),
   type: string().oneOf(Object.values(RecordType)),
-  tags: array().of(string()),
+  tags: array().of(recordTagSchema),
   login: string().required(),
   password: string().when("type", {
     is: RecordType.Local,

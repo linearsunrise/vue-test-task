@@ -12,10 +12,14 @@ export const RecordType = {
 
 export type RecordType = (typeof RecordType)[keyof typeof RecordType];
 
+export type PasswordRecordTag = {
+  text: string;
+}
+
 export type PasswordRecord = {
   id: string;
   type: RecordType;
-  tags: string[];
+  tags: PasswordRecordTag[];
   login: string;
   password?: string;
 };

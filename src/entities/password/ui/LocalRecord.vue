@@ -1,8 +1,8 @@
 <template>
   <a-form-item class="form-item" name="tags">
     <a-input
-      :value="value.tags.join('; ')"
-      @update:value="value.tags = $event.split(/;\s?/gi)"
+      :value="value.tags.map(({ text }) => text).join('; ')"
+      @update:value="handleTagsUpdate"
     />
   </a-form-item>
   <a-form-item class="form-item" name="type">
@@ -53,6 +53,10 @@ import type {
 const { value } = defineProps<PasswordRecordComponentProps>();
 
 const emit = defineEmits<PasswordRecordComponentEmits>();
+
+const handleTagsUpdate = (event: string) => {
+  value.tags = event.split(/;\s?/gi).map((value) => ({ text: value }));
+};
 
 watch(
   () => value,
