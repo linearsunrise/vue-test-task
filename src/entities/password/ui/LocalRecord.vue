@@ -49,7 +49,6 @@ import type {
   PasswordRecordComponentEmits,
   PasswordRecordComponentProps,
 } from "./types";
-import type { message } from "ant-design-vue";
 
 const { value } = defineProps<PasswordRecordComponentProps>();
 
